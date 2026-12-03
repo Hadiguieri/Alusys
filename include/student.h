@@ -1,11 +1,12 @@
 #ifndef STUDENT_H
 #define STUDENT_H
+extern int numStudents;
 typedef struct {
     char *name;
-    char *ID;
     float grade;
     int age;
     int class;
+    int ID;
     int absences;
 } Student;
 #endif

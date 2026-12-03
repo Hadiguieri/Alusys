@@ -8,36 +8,17 @@
 #include "system.h"
 #include "terminal.h"
 
-int numStudents = 0;
-
-void showMenu(const char *txt, int color) {
-    changeColor(color);
-    int size = strlen(txt);
-    printf("+");
-    for (int i = 0; i < size; i++) {
-        printf("-");
-    }
-    printf("+\n");
-    printf("|%s|\n", txt);
-    printf("+");
-    for (int i = 0; i < size; i++) {
-        printf("-");
-    }
-    printf("+\n");
-}
-
 void initializeSystem() {
     showMenu("GRADING SYSTEM", BLUE);
     printf("\nWelcome to the Grading System!\n");
     system("pause");
-    system("cls");
     systemOptions();
 }
 
 void systemOptions() {
     char op;
-    Discipline *disciplines;
     do {
+        system("cls");
         showMenu("OPTIONS", BLUE);
         changeColor(WHITE);
         printf("\nChoose an option: \n");
@@ -58,14 +39,18 @@ void systemOptions() {
             printf("\tInvalid option! Please re-enter (0 - 9): ");
             changeColor(WHITE);
         }
-        /*if (op == '1'); registerDiscipline();
-        else if (op == '2') listDisciplines();
-        else if (op == '3') editDiscipline();
-        else if (op == '4') deleteDiscipline();
-        else if (op == '5') registerStudent();
-        else if (op == '6') listStudents();
-        else if (op == '7') editStudent();
-        else if (op == '8') deleteStudent();
-        else if (op == '9') enterGrade();*/
+        if (op == '1') {
+            system("cls");
+            showMenu("REGISTER DISCIPLINES", BLUE);
+            changeColor(WHITE);
+            registerDiscipline();
+            system("pause");
+        } else if (op == '2') {
+            system("cls");
+            showMenu("ALL DISCIPLINES", BLUE);
+            changeColor(WHITE);
+            listDisciplines();
+            system("pause");
+        }
     } while (op != '0');
 }
