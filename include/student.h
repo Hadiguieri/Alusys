@@ -1,6 +1,5 @@
 #ifndef STUDENT_H
 #define STUDENT_H
-extern int numStudents;
 typedef struct {
     char *name;
     float grade;
