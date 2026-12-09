@@ -1,5 +1,5 @@
 #include "sorting.h"
-#include "discipline.h"
+#include "school.h"
 
 void bubbleSort(int array[], int start, int end) {
     if (start >= end || start < 0 || end < 0) return;

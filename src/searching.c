@@ -1,5 +1,5 @@
 #include "searching.h"
-#include "discipline.h"
+#include "school.h"
 
 int binarySearch(int array[], int start, int end, int item) {
     if (start >= end) return -1;

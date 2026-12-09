@@ -10,25 +10,17 @@ Alusys is a simple terminal-based class management app written in C.
 
 - Basic discipline management
 
----
-
 ## Status
 
 Alusys is currently under development. Features are being implemented.
-
----
 
 ## Compatibility
 
 - Currently, Alusys is only supported on Windows.
 
----
-
 ## Installation
 
 - Currently, there are no releases to install.
-
----
 
 ## License
 

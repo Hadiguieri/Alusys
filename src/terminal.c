@@ -26,3 +26,10 @@ void showMenu(const char *txt, int color) {
     }
     printf("+\n");
 }
+
+void printLine() {
+    printf("\n+");
+    for (int i = 0; i < 98; i++)
+        printf("-");
+    printf("+\n");
+}

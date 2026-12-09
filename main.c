@@ -1,7 +1,7 @@
 #include "system.h"
 
 int main() {
-    // TODO: add searching function, quick sort (non-recursive) and finalize discipline functions
+    // TODO: add file saving, file reading and deleting disciplines
     initializeSystem();
     return 0;
 }
