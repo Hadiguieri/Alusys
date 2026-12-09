@@ -46,7 +46,7 @@ int readInt(int *numero) {
 
 int readString(char **str) {
     if (str == NULL) return -1;
-    char *temp;
+    char *temp = NULL;
     int c;
     size_t max = 8, qnt = 0;
     temp = realloc((*str), max);

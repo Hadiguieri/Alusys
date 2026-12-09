@@ -1,10 +1,17 @@
 #ifndef DISCIPLINE_H
 #define DISCIPLINE_H
 #include "student.h"
+extern int numDisciplines;
 typedef struct {
     Student *students;
-    int *grades;
+    char *name;
+    int classes[12];
     int studentCount;
+    int classCount;
+    int ID;
 } Discipline;
-int registerDiscipline(Discipline *disciplines);
+extern Discipline *disciplines;
+int registerDiscipline();
+int listDiscipline(Discipline *discipline);
+void listDisciplines();
 #endif
