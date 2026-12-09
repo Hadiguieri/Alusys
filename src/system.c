@@ -1,8 +1,6 @@
 #include <stdio.h>
-#include <string.h>
 #include <windows.h>
 
-#include "colors.h"
 #include "discipline.h"
 #include "input.h"
 #include "system.h"
@@ -43,13 +41,29 @@ void systemOptions() {
             system("cls");
             showMenu("REGISTER DISCIPLINES", BLUE);
             changeColor(WHITE);
-            registerDiscipline();
+            if (registerDiscipline() == -1) {
+                changeColor(RED);
+                printf("\n\tERROR! (NULL)\n");
+                changeColor(WHITE);
+                system("pause");
+            }
             system("pause");
         } else if (op == '2') {
             system("cls");
             showMenu("ALL DISCIPLINES", BLUE);
             changeColor(WHITE);
-            listDisciplines();
+            if (listDisciplines() == -1) {
+                changeColor(RED);
+                printf("\n\tERROR! (NULL)\n");
+                changeColor(WHITE);
+                system("pause");
+            }
+            system("pause");
+        } else if (op == '3') {
+            system("cls");
+            showMenu("EDIT DISCIPLINE", BLUE);
+            changeColor(WHITE);
+            editDiscipline();
             system("pause");
         }
     } while (op != '0');

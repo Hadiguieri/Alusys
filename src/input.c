@@ -7,7 +7,6 @@
 #include <stdlib.h>
 
 #include "input.h"
-#include "verifications.h"
 
 int readInt(int *numero) {
     if (numero == NULL) {

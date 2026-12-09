@@ -13,5 +13,6 @@ typedef struct {
 extern Discipline *disciplines;
 int registerDiscipline();
 int listDiscipline(Discipline *discipline);
-void listDisciplines();
+int listDisciplines();
+int editDiscipline();
 #endif

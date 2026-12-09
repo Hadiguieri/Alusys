@@ -32,6 +32,6 @@ void quickSort(int array[], int start, int end) {
             j--;
         }
     }
-    if (start < j) quickSortRecursive(array, start, j);
-    if (i < end) quickSortRecursive(array, i, end);
+    if (start < j) quickSort(array, start, j);
+    if (i < end) quickSort(array, i, end);
 }

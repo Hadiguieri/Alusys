@@ -2,11 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "colors.h"
-#include "discipline.h"
+#include "algorithms.h"
 #include "input.h"
-#include "sorting.h"
-#include "student.h"
+#include "school.h"
 #include "terminal.h"
 
 int numDisciplines = 0;
@@ -20,46 +18,56 @@ int listDiscipline(Discipline *discipline) {
     printf("\tDiscipline ID: %d\n", discipline->ID);
     printf("\tNumber of Students: %d\n", discipline->studentCount);
     printf("\tClasses: ");
+    if (discipline->classCount == 0) printf("None");
     for (int i = 0; i < discipline->classCount; i++) {
         printf("%d%s", discipline->classes[i], i + 1 == discipline->classCount ? "" : ", ");
     }
     return 1;
 }
 
-void listDisciplines() {
+int listDisciplines() {
     if (numDisciplines == 0) {
         changeColor(BLUE);
         printf("No disciplines registered.\n");
         changeColor(WHITE);
-        return;
+        return numDisciplines;
     }
     printf("+");
     for (int i = 0; i < 98; i++)
         printf("-");
     printf("+\n");
     for (int i = 0; i < numDisciplines; i++) {
-        listDiscipline(&disciplines[i]);
+        if (listDiscipline(&disciplines[i]) == -1) {
+            system("cls");
+            changeColor(RED);
+            printf("\n\tERROR! (NULL)\n");
+            changeColor(WHITE);
+            system("pause");
+            return -1;
+        }
         printf("\n+");
         for (int i = 0; i < 98; i++)
             printf("-");
         printf("+\n\n");
     }
+    return numDisciplines;
 }
 
 int registerDiscipline() {
     char op = 'n';
-    Discipline *tempDiscipline = realloc(disciplines, (numDisciplines + 1) * sizeof(Discipline));
-    if (tempDiscipline == NULL) {
-        return -1;
-    }
-    disciplines = tempDiscipline;
-    Discipline *discipline = &disciplines[numDisciplines];
-    discipline->name = NULL;
-    discipline->students = NULL;
-    discipline->studentCount = 0;
-    discipline->classCount = 0;
 
     do {
+        Discipline *tempDiscipline =
+            realloc(disciplines, (numDisciplines + 1) * sizeof(Discipline));
+        if (tempDiscipline == NULL) {
+            return -1;
+        }
+        disciplines = tempDiscipline;
+        Discipline *discipline = &disciplines[numDisciplines];
+        discipline->name = NULL;
+        discipline->students = NULL;
+        discipline->studentCount = 0;
+        discipline->classCount = 0;
         printf("\nEnter the discipline name: ");
         while (readString(&discipline->name) == -1 || discipline->name[0] == '\0') {
             changeColor(RED);
@@ -113,7 +121,7 @@ int registerDiscipline() {
             discipline->classCount++;
         }
 
-        bubbleSort(disciplines->classes);
+        quickSort(discipline->classes, 0, discipline->classCount - 1);
 
         changeColor(BLUE);
         printf("\nFinal results: \n");
@@ -130,16 +138,13 @@ int registerDiscipline() {
         }
         if (tolower(op) == 'n') {
             op = 'y';
-            discipline->classCount--;
             free(discipline->name);
-            discipline->name = NULL;
             free(discipline->students);
-            discipline->students = NULL;
-            discipline->studentCount = 0;
-            discipline->classes[discipline->classCount] = 0;
             printf("\n");
             system("pause");
             system("cls");
+            showMenu("EDIT DISCIPLINE", BLUE);
+            changeColor(WHITE);
         } else {
             numDisciplines++;
             changeColor(BLUE);
@@ -154,8 +159,58 @@ int registerDiscipline() {
                 printf("\n");
                 system("pause");
                 system("cls");
+                showMenu("EDIT DISCIPLINE", BLUE);
+                changeColor(WHITE);
             }
         }
     } while (tolower(op) == 'y');
     return 0;
+}
+
+int editDiscipline() {
+    if (numDisciplines == 0) {
+        changeColor(BLUE);
+        printf("No disciplines registered.\n");
+        changeColor(WHITE);
+        return numDisciplines;
+    }
+    int searchID;
+    char op;
+    do {
+        printf("Type the ID to search: ");
+        while (readInt(&searchID) == -1 || searchID < 0) {
+            changeColor(RED);
+            printf("\tInvalid ID! Please re-enter: ");
+            changeColor(WHITE);
+        }
+        int returnedIndex = searchDiscipline(disciplines, 0, numDisciplines, searchID);
+        if (returnedIndex == -1) {
+            printf("Discipline not found.\n");
+            return -1;
+        }
+        printf("+");
+        for (int i = 0; i < 98; i++)
+            printf("-");
+        printf("+\n");
+        listDiscipline(&disciplines[returnedIndex]);
+        printf("\n+");
+        for (int i = 0; i < 98; i++)
+            printf("-");
+        printf("+\n");
+        changeColor(BLUE);
+        printf("\nIs this the right discipline? (y/n): ");
+        changeColor(WHITE);
+        while (readCharRestricted(&op, "ynYN", 4) == -1) {
+            changeColor(RED);
+            printf("\tInvalid option! Please re-enter (y/n): ");
+            changeColor(WHITE);
+        }
+        if (tolower(op) == 'n') {
+            printf("\n");
+            system("pause");
+            system("cls");
+            showMenu("EDIT DISCIPLINE", BLUE);
+            changeColor(WHITE);
+        }
+    } while (tolower(op) == 'n');
 }
