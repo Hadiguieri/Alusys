@@ -2,10 +2,10 @@
 #include "discipline.h"
 
 void bubbleSort(int array[], int start, int end) {
-    if (start > end || start == end || start < 0 || end < 0) return;
-    int aux, size = end - start;
-    for (int i = 0; i < size - 1; i++) {
-        for (int j = start; j < size - i - 1; j++) {
+    if (start >= end || start < 0 || end < 0) return;
+    int aux;
+    for (int i = 0; i < end - start - 1; i++) {
+        for (int j = start; j < end - i - 1; j++) {
             if (array[j] > array[j + 1]) {
                 aux = array[j];
                 array[j] = array[j + 1];
@@ -16,10 +16,10 @@ void bubbleSort(int array[], int start, int end) {
 }
 
 void quickSort(int array[], int start, int end) {
-    if (start >= end) return;
-    int pivot = array[(start + end) / 2], aux;
+    if (start >= end || start < 0 || end < 0) return;
+    int pivot = array[(start + end - 1) / 2], aux;
     int i = start;
-    int j = end;
+    int j = end - 1;
     while (i <= j) {
         while (array[i] < pivot)
             i++;
@@ -33,16 +33,16 @@ void quickSort(int array[], int start, int end) {
             j--;
         }
     }
-    if (start < j) quickSort(array, start, j);
+    if (start < j) quickSort(array, start, j + 1);
     if (i < end) quickSort(array, i, end);
 }
 
 void quickSortDiscipline(Discipline disciplines[], int start, int end) {
-    if (start >= end) return;
-    int pivot = disciplines[(start + end) / 2].ID;
+    if (start >= end || start < 0 || end < 0) return;
+    int pivot = disciplines[(start + end - 1) / 2].ID;
     Discipline aux;
     int i = start;
-    int j = end;
+    int j = end - 1;
     while (i <= j) {
         while (disciplines[i].ID < pivot)
             i++;
@@ -56,6 +56,6 @@ void quickSortDiscipline(Discipline disciplines[], int start, int end) {
             j--;
         }
     }
-    if (start < j) quickSortDiscipline(disciplines, start, j);
+    if (start < j) quickSortDiscipline(disciplines, start, j + 1);
     if (i < end) quickSortDiscipline(disciplines, i, end);
 }
