@@ -7,6 +7,7 @@
 #include <stdlib.h>
 
 #include "input.h"
+#include "verifications.h"
 
 int readInt(int *numero) {
     if (numero == NULL) {
@@ -50,27 +51,40 @@ int readString(char **str) {
     size_t max = 8, qnt = 0;
     temp = realloc((*str), max);
     if (temp == NULL) {
+        free(*str);
+        *str = NULL;
         return -1;
     }
     (*str) = temp;
     (*str)[0] = '\0';
     while ((c = getchar()) != '\n' && c != EOF) {
         if (qnt >= INT_MAX) {
+            free(*str);
+            *str = NULL;
             return -1;
         }
         if (qnt + 1 == max) {
             if (max >= SIZE_MAX / 2) {
+                free(*str);
+                *str = NULL;
                 return -1;
             }
             max *= 2;
             temp = realloc((*str), max);
             if (temp == NULL) {
+                free(*str);
+                *str = NULL;
                 return -1;
             }
             (*str) = temp;
         }
         (*str)[qnt++] = c;
         (*str)[qnt] = '\0';
+    }
+    if (c == EOF) {
+        free(*str);
+        *str = NULL;
+        return -1;
     }
     (*str)[qnt] = '\0';
     return qnt;
